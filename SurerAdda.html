@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>সুরের আড্ডা</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(140deg,#dff5ff,#eef0ff);
+  color: #202747;
+  text-align: center;
+}
+
+header {
+  background: linear-gradient(120deg,#334dbb,#7654d9);
+  color: white;
+  padding: 35px 15px;
+  border-radius: 0 0 28px 28px;
+}
+
+.logo {
+  font-size: 55px;
+}
+
+h1 {
+  font-size: 32px;
+  margin: 10px 0;
+}
+
+header p {
+  margin: 5px;
+}
+
+.container {
+  padding: 20px;
+  max-width: 500px;
+  margin: auto;
+}
+
+.card {
+  background: white;
+  padding: 25px 18px;
+  border-radius: 22px;
+  margin: 18px 0;
+  box-shadow: 0 5px 18px #00000018;
+}
+
+.status {
+  display: inline-block;
+  background: #777;
+  color: white;
+  padding: 9px 24px;
+  border-radius: 30px;
+  font-weight: bold;
+}
+
+.status.live {
+  background: #159b60;
+}
+
+button {
+  border: none;
+  border-radius: 35px;
+  padding: 15px 30px;
+  margin: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  background: #6045d5;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.play {
+  width: 85%;
+  background: linear-gradient(100deg,#7043dd,#a34ee0);
+  font-size: 22px;
+  padding: 19px;
+}
+
+.pause {
+  background: #555;
+}
+
+.info {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+footer {
+  padding: 25px;
+  color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎙️</div>
+  <h1>সুরের আড্ডা</h1>
+  <p>আপনাদের প্রিয় কথা বন্ধু</p>
+  <h3>আরজে নাঈম ইসলাম</h3>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>📻 LIVE RADIO</h2>
+    <p>
+      <span id="status" class="status">OFFLINE</span>
+    </p>
+
+    <p id="message">রেডিও চালু করতে PLAY চাপুন</p>
+
+    <button class="play" onclick="startRadio()">
+      ▶ PLAY
+    </button>
+
+    <button class="pause" onclick="stopRadio()">
+      ■ PAUSE
+    </button>
+
+    <audio id="radio" preload="none"
+      playsinline></audio>
+  </div>
+
+  <div class="card info">
+    <h2>👥 শ্রোতা সংখ্যা</h2>
+    <h3 id="listeners">সার্ভারের তথ্য পাওয়া যায়নি</h3>
+    <p>ভুয়া শ্রোতা সংখ্যা দেখানো হচ্ছে না।</p>
+  </div>
+
+  <div class="card info">
+    <h2>🎵 সুরের আড্ডা</h2>
+    বাংলা গান • হিন্দি গান • গল্প • আড্ডা
+    <p>আমরা আছি আপনাদের সাথে।</p>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 সুরের আড্ডা<br>
+  আপনাদের ভালোবাসাই আমাদের অনুপ্রেরণা ❤️
+</footer>
+
+<script>
+const STREAM_URL =
+  "http://morcast.caster.fm:18554/4aAVh";
+
+const radio = document.getElementById("radio");
+const statusText = document.getElementById("status");
+const message = document.getElementById("message");
+
+radio.src = STREAM_URL;
+
+function setOffline(text) {
+  statusText.textContent = "OFFLINE";
+  statusText.classList.remove("live");
+  message.textContent = text;
+}
+
+function startRadio() {
+  message.textContent = "রেডিও সংযোগ করা হচ্ছে...";
+
+  radio.play().then(() => {
+    statusText.textContent = "LIVE";
+    statusText.classList.add("live");
+    message.textContent = "সুরের আড্ডা শুনছেন ❤️";
+  }).catch(() => {
+    setOffline("সংযোগ হয়নি। আবার চেষ্টা করুন।");
+  });
+}
+
+function stopRadio() {
+  radio.pause();
+  setOffline("রেডিও বন্ধ করা হয়েছে।");
+}
+
+radio.addEventListener("playing", () => {
+  statusText.textContent = "LIVE";
+  statusText.classList.add("live");
+  message.textContent = "সুরের আড্ডা চলছে ❤️";
+});
+
+radio.addEventListener("error", () => {
+  setOffline("স্ট্রিম পাওয়া যাচ্ছে না। পরে চেষ্টা করুন।");
+});
+
+radio.addEventListener("pause", () => {
+  setOffline("রেডিও বন্ধ আছে।");
+});
+</script>
+
+</body>
+</html>
