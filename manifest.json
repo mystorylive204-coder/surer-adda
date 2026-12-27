@@ -1,0 +1,13 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Surer Adda",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "SurerAdda",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "id": "/surer-adda/",
+  "description": "বাংলা গান, গল্প ও আড্ডার অনলাইন রেডিও।"
+}
