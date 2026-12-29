@@ -8,9 +8,7 @@
 <title>সুরের আড্ডা | Online Radio 2027</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -25,7 +23,7 @@ body {
 
 header {
   padding: 30px 15px 35px;
-  background: linear-gradient(130deg, #06143d, #0755a8, #29105d);
+  background: linear-gradient(130deg,#06143d,#0755a8,#29105d);
   border-bottom: 3px solid #ffd65a;
   box-shadow: 0 8px 30px #008cff55;
 }
@@ -38,7 +36,6 @@ header {
   color: #ffe68a;
   font-weight: bold;
   font-size: 17px;
-  letter-spacing: 1px;
   box-shadow: 0 0 18px #ffc83d88;
   animation: glow 2s infinite alternate;
 }
@@ -49,27 +46,35 @@ header {
 }
 
 .year {
-  font-size: clamp(48px, 12vw, 75px);
+  font-size: clamp(48px,12vw,75px);
   font-weight: 900;
   margin: 15px 0;
-  background: linear-gradient(#fff7b2, #ffbd26, #ffec8a);
+  background: linear-gradient(#fff7b2,#ffbd26,#ffec8a);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  text-shadow: 0 0 20px #ffbd4566;
+  filter: drop-shadow(0 0 12px #ffbd45);
 }
 
 .logo {
+  width: 115px;
+  height: 115px;
+  margin: 15px auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-size: 65px;
-  margin: 10px;
-  filter: drop-shadow(0 0 12px #29caff);
+  background: linear-gradient(145deg,#0879e8,#873cdb,#e3a51e);
+  border: 3px solid #ffe68a;
+  box-shadow: 0 0 15px #29caff,0 0 30px #ffd34d;
+  animation: glow 2s infinite alternate;
 }
 
 h1 {
-  font-size: clamp(34px, 8vw, 48px);
+  font-size: clamp(34px,8vw,48px);
   margin: 5px;
-  color: #fff;
-  text-shadow: 0 0 15px #00aaff, 0 0 25px #ffd34d;
+  text-shadow: 0 0 15px #00aaff,0 0 25px #ffd34d;
 }
 
 .subtitle {
@@ -96,12 +101,12 @@ h1 {
 }
 
 .card {
-  background: linear-gradient(145deg, #102c62, #10123c);
+  background: linear-gradient(145deg,#102c62,#10123c);
   border: 1px solid #397bd7;
   border-radius: 22px;
   padding: 25px 18px;
   margin: 20px 0;
-  box-shadow: 0 8px 28px #0008, 0 0 14px #087bdb33;
+  box-shadow: 0 8px 28px #0008,0 0 14px #087bdb33;
 }
 
 .card h2 {
@@ -109,53 +114,18 @@ h1 {
   margin-top: 0;
 }
 
-.status {
-  display: inline-block;
-  padding: 10px 25px;
-  background: #8b2636;
-  border-radius: 30px;
-  font-weight: bold;
-  border: 1px solid #ff9c9c;
+.player-box {
+  background: #fff;
+  border-radius: 15px;
+  padding: 12px;
+  min-height: 115px;
+  overflow: hidden;
+  color: #111;
 }
 
-.status.live {
-  background: #087e52;
-  border-color: #5affb4;
-  box-shadow: 0 0 15px #00ff9555;
-}
-
-#message {
-  color: #d5eaff;
-  line-height: 1.7;
-}
-
-button {
-  border: none;
-  border-radius: 35px;
-  padding: 15px 28px;
-  margin: 8px;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-  color: white;
-}
-
-button:active {
-  transform: scale(.96);
-}
-
-.play {
-  width: 90%;
-  max-width: 350px;
-  padding: 19px;
-  font-size: 22px;
-  background: linear-gradient(100deg, #0879e8, #873cdb, #e3a51e);
-  box-shadow: 0 0 20px #318cff77;
-}
-
-.pause {
-  background: #303d59;
-  border: 1px solid #91a5c9;
+.player-box .cstrEmbed {
+  width: 100%;
+  min-height: 90px;
 }
 
 .info {
@@ -164,7 +134,7 @@ button:active {
 }
 
 .listener {
-  font-size: 23px;
+  font-size: 20px;
   color: #ffe17c;
   font-weight: bold;
 }
@@ -182,9 +152,7 @@ footer {
   line-height: 2;
 }
 
-footer strong {
-  color: #ffdf76;
-}
+footer strong { color: #ffdf76; }
 
 </style>
 </head>
@@ -197,7 +165,7 @@ footer strong {
 
   <div class="year">2027</div>
 
-  <div class="logo">🎙️🎧</div>
+  <div class="logo">🎙️</div>
 
   <h1>সুরের আড্ডা</h1>
 
@@ -218,23 +186,32 @@ footer strong {
 
     <h2>📻 LIVE RADIO</h2>
 
-    <p>
-      <span id="status" class="status">OFFLINE</span>
+    <p style="color:#ffe68a">
+      🎧 আমাদের রেডিও শুনতে নিচের PLAY চাপুন
     </p>
 
-    <p id="message">সুরের আড্ডা শুনতে PLAY চাপুন ❤️</p>
+    <div class="player-box">
 
-    <button class="play" onclick="startRadio()">
-      ▶ PLAY RADIO
-    </button>
+      <div
+        class="cstrEmbed"
+        data-type="newStreamPlayer"
+        data-publicToken="d844d0a1-e8f9-4c8f-a06c-ce0b5c6b876e"
+        data-theme="light"
+        data-color="6C2BDD"
+        data-channelId=""
+        data-rendered="false">
 
-    <br>
+        <a href="https://www.caster.fm">Shoutcast Hosting</a>
+        <a href="https://www.caster.fm">Stream Hosting</a>
+        <a href="https://www.caster.fm">Radio Server Hosting</a>
 
-    <button class="pause" onclick="stopRadio()">
-      ■ PAUSE
-    </button>
+      </div>
 
-    <audio id="radio" preload="none" playsinline></audio>
+    </div>
+
+    <p id="message" style="color:#d5eaff;line-height:1.7">
+      সুরের আড্ডায় আপনাকে স্বাগতম ❤️
+    </p>
 
   </div>
 
@@ -242,8 +219,8 @@ footer strong {
 
     <h2>👥 লাইভ শ্রোতা সংখ্যা</h2>
 
-    <div id="listeners" class="listener">
-      সার্ভারের তথ্য পাওয়া যায়নি
+    <div class="listener">
+      সার্ভারের তথ্য পাওয়া গেলে দেখানো হবে
     </div>
 
     <p>ভুয়া শ্রোতা সংখ্যা দেখানো হচ্ছে না।</p>
@@ -255,7 +232,7 @@ footer strong {
     <h2>🎵 আমাদের অনুষ্ঠান</h2>
 
     <p>বাংলা গান • হিন্দি গান</p>
-    <p>গল্প • আড্ডা • বিনোদন</p>
+    <p>কলকাতার গান • গল্প • আড্ডা</p>
 
     <p class="schedule">
       শেষ বিকালের আড্ডা<br>
@@ -295,69 +272,7 @@ footer strong {
 
 </footer>
 
-<script>
-
-const STREAM_URL =
-  "http://morcast.caster.fm:18554/4aAVh";
-
-const radio = document.getElementById("radio");
-const statusText = document.getElementById("status");
-const message = document.getElementById("message");
-
-radio.src = STREAM_URL;
-
-function setOffline(text) {
-  statusText.textContent = "OFFLINE";
-  statusText.classList.remove("live");
-  message.textContent = text;
-}
-
-function startRadio() {
-
-  message.textContent = "রেডিও সংযোগ করা হচ্ছে...";
-
-  radio.play().then(() => {
-
-    statusText.textContent = "LIVE";
-    statusText.classList.add("live");
-    message.textContent = "সুরের আড্ডা শুনছেন ❤️";
-
-  }).catch(() => {
-
-    setOffline("সংযোগ হয়নি। আবার চেষ্টা করুন।");
-
-  });
-
-}
-
-function stopRadio() {
-
-  radio.pause();
-  setOffline("রেডিও বন্ধ করা হয়েছে।");
-
-}
-
-radio.addEventListener("playing", () => {
-
-  statusText.textContent = "LIVE";
-  statusText.classList.add("live");
-  message.textContent = "সুরের আড্ডা চলছে ❤️";
-
-});
-
-radio.addEventListener("error", () => {
-
-  setOffline("স্ট্রিম পাওয়া যাচ্ছে না। পরে চেষ্টা করুন।");
-
-});
-
-radio.addEventListener("pause", () => {
-
-  setOffline("রেডিও বন্ধ আছে।");
-
-});
-
-</script>
+<script src="https://cdn.cloud.caster.fm/widgets/embed.js"></script>
 
 </body>
 </html>
