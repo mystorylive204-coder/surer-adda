@@ -1,16 +1,16 @@
 
 {
-  "background_color": "#ffffff",
+  "background_color": "#06143d",
   "dir": "ltr",
   "display": "standalone",
-  "name": "Surer Adda",
+  "name": "সুরের আড্ডা - Happy New Year 2027",
   "orientation": "any",
-  "scope": "/",
-  "short_name": "SurerAdda",
-  "start_url": "/",
+  "scope": "/surer-adda/",
+  "short_name": "সুরের আড্ডা",
+  "start_url": "/surer-adda/",
   "theme_color": "#87ceeb",
   "id": "/surer-adda/",
-  "description": "বাংলা গান, গল্প ও আড্ডার অনলাইন রেডিও।",
+  "description": "Happy New Year 2027। বাংলা গান, গল্প ও আড্ডার অনলাইন রেডিও।",
   "icons": [
     {
       "src": "/surer-adda/192.png",
